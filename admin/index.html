@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ניהול התודות</title>
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/admin.css">
+  <link rel="stylesheet" href="../assets/admin-list.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+  <main id="main">
+    <div class="admin-head">
+      <h1>ניהול התודות</h1>
+      <p class="sub" id="head-sub">כניסה עם סיסמה</p>
+    </div>
+
+    <section class="card login" id="login" aria-labelledby="login-title">
+      <h2 id="login-title" class="sr-only">כניסה לממשק הניהול</h2>
+      <form id="login-form">
+        <div class="field">
+          <label for="password">סיסמה</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-gold" type="submit" id="login-btn">כניסה</button>
+        <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="panel" hidden aria-label="רשימת ההודעות">
+      <div class="toolbar">
+        <span class="count" id="panel-count"></span>
+        <span class="grow"></span>
+        <button class="btn btn-quiet" id="refresh-btn" type="button">רענון</button>
+        <button class="btn btn-quiet" id="logout-btn" type="button">יציאה</button>
+      </div>
+
+      <div class="admin-list" id="admin-list"></div>
+      <p class="status" id="panel-status" role="status" aria-live="polite"></p>
+      <div class="toolbar">
+        <span class="grow"></span>
+        <button class="btn btn-quiet" id="more-btn" type="button" hidden>עוד הודעות</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="https://levtov.uk" rel="noopener">כנסו לעוד תוכנות ופרויקטים חינמיים שלי — levtov.uk</a></p>
+  </footer>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/admin-api.js"></script>
+  <script src="../assets/admin-items.js"></script>
+  <script src="../assets/admin.js"></script>
+</body>
+</html>
