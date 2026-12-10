@@ -31,6 +31,29 @@
     window.setTimeout(function () { textArea.focus({ preventScroll: true }); }, 350);
   }
 
+  function showOwnThanks(data, text, name, city) {
+    try {
+      var m = (data && data.message) || {
+        id: (data && data.id) || "new",
+        text: text,
+        name: name || "אנונימי",
+        city: city || "",
+        createdAt: new Date().toISOString(),
+        pinned: false
+      };
+      var listEl = document.getElementById("list");
+      if (!listEl || !window.Todah || typeof window.Todah.buildCard !== "function") return;
+      listEl.insertBefore(window.Todah.buildCard(m), listEl.firstChild);
+      var statusEl = document.getElementById("list-status");
+      if (statusEl) statusEl.textContent = "";
+      var counter = document.getElementById("counter");
+      if (counter) {
+        var n = parseInt(String(counter.textContent).replace(/[^0-9]/g, ""), 10);
+        if (!isNaN(n)) counter.textContent = new Intl.NumberFormat("he-IL").format(n + 1) + " תודות שנכתבו כאן";
+      }
+    } catch (e) {}
+  }
+
   openBtn.setAttribute("aria-expanded", "false");
   openBtn.addEventListener("click", openForm);
 
@@ -40,6 +63,8 @@
     formStatus.textContent = "";
 
     var text = textArea.value.trim();
+    var sentName = $("#name").value.trim();
+    var sentCity = $("#city").value;
     if (!text) {
       formStatus.className = "form-status is-error";
       formStatus.textContent = "צריך לכתוב תודה לפני השליחה.";
@@ -87,7 +112,10 @@
         writeWrap.hidden = true;
         thanksEl.hidden = false;
         thanksEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (typeof shared.reloadList === "function") shared.reloadList();
+        showOwnThanks(result.data, text, sentName, sentCity);
+        if (typeof shared.reloadList === "function") {
+          window.setTimeout(shared.reloadList, 20000);
+        }
       })
       .catch(function () {
         formStatus.className = "form-status is-error";
