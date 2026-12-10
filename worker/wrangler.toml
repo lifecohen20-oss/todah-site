@@ -1,0 +1,16 @@
+name = "todah-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# KV ששומר את ההודעות. אחרי יצירת ה-namespace הדביקו כאן את ה-id.
+[[kv_namespaces]]
+binding = "MESSAGES"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+# "*" מאפשר קריאה מכל דומיין. אפשר להגביל לדומיין של GitHub Pages:
+# ALLOWED_ORIGINS = "https://lifecohen20-oss.github.io"
+ALLOWED_ORIGINS = "*"
+
+[observability]
+enabled = true
