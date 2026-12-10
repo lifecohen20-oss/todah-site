@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תודה לה' יתברך שמו</title>
+  <meta name="description" content="כאן כותבים תודה. כל תודה קטנה היא משהו גדול.">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta property="og:title" content="תודה לה' יתברך שמו">
+  <meta property="og:description" content="כאן כותבים תודה. כל תודה קטנה היא משהו גדול.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+  <div class="light" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-rule" aria-hidden="true"></div>
+      <h1>תודה לה' יתברך שמו</h1>
+      <p class="verse">"הודו לה' כי טוב, כי לעולם חסדו"</p>
+      <p class="lead">כאן כותבים תודה. כל תודה קטנה היא משהו גדול.</p>
+      <button class="btn btn-gold btn-lg" id="open-form" type="button">כתוב תודה</button>
+      <p class="count" id="counter" aria-live="polite"></p>
+    </section>
+
+    <section class="write-wrap" id="write" hidden aria-labelledby="form-title">
+      <form class="card form" id="thanks-form" novalidate>
+        <h2 id="form-title">כתבו תודה</h2>
+
+        <div class="field">
+          <label for="name">שם</label>
+          <input id="name" name="name" type="text" maxlength="40" placeholder="אנונימי" autocomplete="nickname" enterkeyhint="next">
+        </div>
+
+        <div class="field">
+          <label for="city">עיר <span class="opt">(לא חובה)</span></label>
+          <select id="city" name="city">
+            <option value="">לא לציין</option>
+            <option>ירושלים</option>
+            <option>תל אביב</option>
+            <option>בני ברק</option>
+            <option>חיפה</option>
+            <option>באר שבע</option>
+            <option>אשדוד</option>
+            <option>פתח תקווה</option>
+            <option>נתניה</option>
+            <option>ראשון לציון</option>
+            <option>בית שמש</option>
+            <option>מודיעין עילית</option>
+            <option>ביתר עילית</option>
+            <option>אלעד</option>
+            <option>צפת</option>
+            <option>טבריה</option>
+            <option>ערד</option>
+            <option>מודיעין</option>
+            <option>כפר סבא</option>
+            <option>רמת גן</option>
+            <option>רחובות</option>
+            <option>אחר</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="text">התודה</label>
+          <textarea id="text" name="text" rows="4" maxlength="300" required aria-describedby="char-count"></textarea>
+          <div class="field-foot">
+            <span id="char-count" class="char-count">0 / 300</span>
+          </div>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">אתר</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn btn-gold" type="submit" id="submit-btn">שלח תודה</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card thanks" id="thanks" hidden aria-live="polite" aria-labelledby="thanks-title">
+      <p class="thanks-mark" aria-hidden="true">✦</p>
+      <h2 id="thanks-title">תודה שכתבת.</h2>
+      <p class="thanks-sub">שהטוב ימשיך לבוא.</p>
+      <div class="thanks-actions">
+        <button class="btn btn-gold" id="share-btn" type="button">שתף את האתר</button>
+        <button class="btn btn-quiet" id="again-btn" type="button">כתוב תודה נוספת</button>
+      </div>
+      <p class="form-status" id="share-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-title">
+      <h2 id="list-title" class="sr-only">התודות שנכתבו כאן</h2>
+      <div class="list" id="list"></div>
+      <p class="list-status" id="list-status" role="status" aria-live="polite"></p>
+      <div class="load-more-wrap">
+        <button class="btn btn-quiet" id="load-more" type="button" hidden>עוד תודות</button>
+      </div>
+    </section>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="https://levtov.uk" rel="noopener">כנסו לעוד תוכנות ופרויקטים חינמיים שלי — levtov.uk</a></p>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
