@@ -1,5 +1,4 @@
-/* קובץ קונפיגורציה ציבורי — אין כאן סודות.
-   אחרי פריסת ה-Worker, החליפו את הכתובת בכתובת שדומיין ה-Worker קיבל. */
+/* קובץ קונפיגורציה ציבורי — אין כאן סודות. */
 window.TODAH_CONFIG = {
-  apiBase: "https://todah-api.YOUR-SUBDOMAIN.workers.dev"
+  apiBase: "https://todah-api.pai-fb1f7fd2.workers.dev"
 };
