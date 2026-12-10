@@ -1,0 +1,16 @@
+# סודות — לא להעלות ל-GitHub
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# תלויות ובנייה
+node_modules/
+.wrangler/
+dist/
+*.log
+
+# מערכת
+.DS_Store
+Thumbs.db
